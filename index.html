@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transaksi By Afiq Sturjb</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#0f172a;
+padding:20px;
+color:white;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+}
+
+h1{
+text-align:center;
+color:#38bdf8;
+margin-bottom:10px;
+}
+
+.subjudul{
+text-align:center;
+margin-bottom:20px;
+color:#94a3b8;
+}
+
+.form{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:20px;
+}
+
+input{
+flex:1;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#1e293b;
+color:white;
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:10px;
+background:#38bdf8;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#0ea5e9;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#38bdf8;
+padding:12px;
+}
+
+td{
+background:#1e293b;
+padding:12px;
+text-align:center;
+border-bottom:1px solid #334155;
+}
+
+.status{
+color:#22c55e;
+font-weight:bold;
+}
+
+.hapus{
+margin-top:20px;
+background:#ef4444;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>💸 TRANSAKSI BY AFIQ STURJB 💸</h1>
+<p class="subjudul">Catatan Transaksi Otomatis</p>
+
+<div class="form">
+<input type="text" id="barang" placeholder="Nama Barang">
+<input type="number" id="harga" placeholder="Harga">
+<button onclick="tambahData()">Tambah</button>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Barang</th>
+<th>Tanggal</th>
+<th>Harga</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="tabel"></tbody>
+
+</table>
+
+<button class="hapus" onclick="hapusSemua()">Hapus Semua Data</button>
+
+</div>
+
+<script>
+
+let dataTransaksi = JSON.parse(localStorage.getItem("transaksi")) || [];
+
+function simpan(){
+localStorage.setItem("transaksi",JSON.stringify(dataTransaksi));
+}
+
+function tampilkan(){
+
+let tabel=document.getElementById("tabel");
+tabel.innerHTML="";
+
+dataTransaksi.forEach((item,index)=>{
+
+tabel.innerHTML+=`
+<tr>
+<td>${index+1}</td>
+<td>${item.barang}</td>
+<td>${item.tanggal}</td>
+<td>Rp ${Number(item.harga).toLocaleString("id-ID")}</td>
+<td class="status">DONE ✅</td>
+</tr>
+`;
+
+});
+
+}
+
+function tambahData(){
+
+let barang=document.getElementById("barang").value.trim();
+let harga=document.getElementById("harga").value.trim();
+
+if(barang===""||harga===""){
+alert("Isi semua data!");
+return;
+}
+
+let sekarang=new Date();
+
+let tanggal=
+String(sekarang.getDate()).padStart(2,"0")+"/"+
+String(sekarang.getMonth()+1).padStart(2,"0")+"/"+
+sekarang.getFullYear()+" "+
+String(sekarang.getHours()).padStart(2,"0")+":"+
+String(sekarang.getMinutes()).padStart(2,"0");
+
+dataTransaksi.push({
+barang,
+harga,
+tanggal
+});
+
+simpan();
+tampilkan();
+
+document.getElementById("barang").value="";
+document.getElementById("harga").value="";
+}
+
+function hapusSemua(){
+
+if(confirm("Yakin ingin menghapus semua transaksi?")){
+dataTransaksi=[];
+simpan();
+tampilkan();
+}
+
+}
+
+tampilkan();
+
+</script>
+
+</body>
+</html>
